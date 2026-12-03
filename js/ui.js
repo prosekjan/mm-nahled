@@ -37,4 +37,23 @@
 document.querySelectorAll('.cmp').forEach(function (cmp) {
   var r = cmp.querySelector('input[type=range]');
   r.addEventListener('input', function () { cmp.style.setProperty('--p', r.value + '%'); });
+  /* iOS only moves a native range from its (invisible) thumb: drag anywhere on the photo instead */
+  function move(e) {
+    var b = cmp.getBoundingClientRect(), v = Math.round((e.clientX - b.left) / b.width * 100);
+    v = Math.max(0, Math.min(100, v)); r.value = v; cmp.style.setProperty('--p', v + '%');
+  }
+  cmp.addEventListener('pointerdown', function (e) {
+    if (e.target.closest('.cmp__full') || e.pointerType === 'mouse' && e.button !== 0) return;
+    cmp.setPointerCapture(e.pointerId); move(e);
+  });
+  cmp.addEventListener('pointermove', function (e) { if (cmp.hasPointerCapture(e.pointerId)) move(e); });
+});
+
+/* Google Maps loads only after a click (no third-party cookies before that) */
+document.querySelectorAll('[data-map-src]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var f = document.createElement('iframe');
+    f.src = btn.dataset.mapSrc; f.title = btn.dataset.mapTitle || ''; f.setAttribute('allowfullscreen', '');
+    var box = btn.closest('.map__load'); box.parentNode.insertBefore(f, box); box.remove(); f.focus();
+  });
 });
