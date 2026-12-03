@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 190" class="car" role="img" aria-label="Auto">
+<!-- MMautoopravna 2D sedan with a crushed front, side view, drives to the right. Ground y=180. Wheels r=34, axles (112,146) and (368,146). Exhaust mouth (14,150).
+     The body is split at x=340: #body = rear + cabin (always on); the front end exists three times, stacked primer < clean < damage:
+     damage = crushed, shortened front (default on) | primer = straight front in grey primer | clean = straight painted front.
+     States: dented = damage 1, primer 0, clean 0 | mid = primer 1, rest 0 | repaired = clean 1, rest 0.
+     fx (opacity 0, animated once by CSS when the repair completes): .car__sheen (bar inside the body clip), .car__spark (two stars).
+     Wheels: rotate the inner .car__spin (origin 0 0 = axle). -->
+<defs>
+<path id="car-shape" d="M18 148V104q0-8 8-9l66-7C130 70 160 48 214 44c36-3 54 2 72 14l46 32c48 2 88 8 112 16 16 5 22 14 23 26l1 16q0 8-8 8h-55.3A38 38 0 1 0 331.3 156H148.7A38 38 0 1 0 75.3 156H26q-8 0-8-8z"/>
+<path id="car-crush" d="M339 90l13-1 34-17 12 12 16-4 12 16 14 2 8 14-10 10 12 14-4 16-10 6-26-2-6-12-3-16-11-15-22-5A38 38 0 0 0 339 121.5z"/>
+<clipPath id="car-clip"><use href="#car-shape"/></clipPath>
+<clipPath id="car-crush-clip"><use href="#car-crush"/></clipPath>
+<clipPath id="car-rear"><rect width="340" height="190"/></clipPath>
+<clipPath id="car-front"><rect x="339" width="141" height="190"/></clipPath>
+<g id="car-bands"><path d="M0 130c120-8 300 6 480-6v50H0z" fill="#d4640f"/><path d="M0 149h480v12H0z" fill="#b9540a"/></g>
+<g id="car-paint"><use href="#car-shape" fill="#ef7a1a"/><g clip-path="url(#car-clip)"><path d="M92 88C130 70 160 48 214 44c36-3 54 2 72 14" fill="none" stroke="#f8964a" stroke-width="7"/><path d="M10 101 96 93h236c48 2 88 8 114 16l2 5c-28-9-68-14-116-15H96l-86 9z" fill="#f8964a"/><use href="#car-bands"/><path d="M12 98h24q5 0 4 5l-1 7H12z" fill="#e23b2b"/></g></g>
+<g id="car-wheel"><circle r="34" fill="#161616"/><circle r="21" fill="#2b2a28" stroke="#a9a7a1" stroke-width="2.5"/><g fill="#a9a7a1"><rect id="car-spoke" x="-2.6" y="-20" width="5.2" height="20" rx="1"/><use href="#car-spoke" transform="rotate(72)"/><use href="#car-spoke" transform="rotate(144)"/><use href="#car-spoke" transform="rotate(216)"/><use href="#car-spoke" transform="rotate(288)"/></g><circle r="5.5" fill="#ef7a1a"/></g>
+<path id="car-star" d="M0-10Q1-1 10 0 1 1 0 10-1 1-10 0-1-1 0-10z"/>
+</defs>
+<ellipse id="shadow" class="car__shadow" cx="242" cy="180" rx="216" ry="4.5" fill="#121212" opacity=".14"/>
+<g id="exhaust" class="car__exhaust"><rect x="11" y="147" width="16" height="6" rx="2" fill="#3a3936"/></g>
+<g id="arches" fill="#2b2a28"><circle cx="112" cy="146" r="38"/><circle cx="368" cy="146" r="38"/></g>
+<g id="body" class="car__body">
+<g clip-path="url(#car-rear)"><use href="#car-paint"/></g>
+<g fill="none" stroke="#b9540a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M220 93v47q0 8 8 8h86q8 0 8-8V97"/><path d="M134 93q18 20 24 55h62"/></g>
+<g fill="#b9540a"><rect x="228" y="104" width="18" height="5" rx="2.5"/><rect x="166" y="104" width="18" height="5" rx="2.5"/></g>
+</g>
+<g id="primer" class="car__primer" opacity="0">
+<g clip-path="url(#car-front)"><use href="#car-paint"/><g clip-path="url(#car-clip)"><path d="M352 60l12 110h130V60z" fill="#9c9a94"/><path d="M356 93c36 3 68 8 90 16l2 5c-24-8-54-13-91-15z" fill="#b8b6b0"/><path d="M364 149h120v12H364z" fill="#7d7b76"/><path d="M353 70l11 90" fill="none" stroke="#f4f3f0" stroke-width="3.5" stroke-dasharray="7 5"/></g></g>
+<path d="M436 108q20 4 29 15l-22-2q-6-4-7-13z" fill="#f4f3f0" stroke="#7d7b76" stroke-width="1.2" stroke-linejoin="round"/>
+</g>
+<g id="clean" class="car__clean" opacity="0">
+<g clip-path="url(#car-front)"><use href="#car-paint"/></g>
+<path d="M340 92c42 2 78 8 102 15" fill="none" stroke="#b9540a" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M436 108q20 4 29 15l-22-2q-6-4-7-13z" fill="#1d1c1a"/>
+<path d="M441 112q10 2 16 7" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>
+</g>
+<g id="windows" class="car__windows">
+<clipPath id="car-glass"><path id="car-glass-shape" d="M130 90c22-16 48-34 86-37 30-2 46 1 60 9l40 28z"/></clipPath>
+<use href="#car-glass-shape" fill="#cfe6f2"/>
+<g clip-path="url(#car-glass)"><path d="M236 46h26l40 50h-26zM160 46h12l26 50h-12z" fill="#fff" opacity=".65"/><rect x="214" y="46" width="8" height="50" fill="#2b2a28"/></g>
+<use href="#car-glass-shape" fill="none" stroke="#2b2a28" stroke-width="3" stroke-linejoin="round"/>
+<path d="M298 83h14q7 0 7 5v3q0 4-5 4h-10q-6 0-6-5z" fill="#d4640f"/>
+</g>
+<g id="damage" class="car__damage">
+<g class="car__steam" fill="#b9b8b3"><circle cx="398" cy="62" r="8" opacity=".7"/><circle cx="410" cy="46" r="6" opacity=".5"/><circle cx="404" cy="32" r="4" opacity=".35"/></g>
+<use href="#car-crush" fill="#ef7a1a"/>
+<g clip-path="url(#car-crush-clip)"><use href="#car-bands"/><path d="M339 99h60v-6h-60z" fill="#f8964a"/></g>
+<path d="M356 93l30-16 11 11 16-4 10 14-50 3z" fill="#1d1c1a"/>
+<path d="M342 90.5l10.5-1L386 73l12 12 16-4 11 15" fill="none" stroke="#f8964a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M400 102l38-3 9 13-10 10-26-3z" fill="#b9540a"/>
+<path d="M411 119l26 3 12 14-28 3z" fill="#9a4508"/>
+<path d="M392 113l19 6 10 20-17 5-3-16z" fill="#d4640f"/>
+<path d="M404 105l26 3 10 8M416 125l18 3 9 9M396 117l12 8 4 14" fill="none" stroke="#f8a868" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M430 100l11-1 7 13-10 3z" fill="#cfcdc6" stroke="#121212" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M434 103l5 4-2 5m2-5 6 1" fill="none" stroke="#121212" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M428 151l24-3 5 13-24 4z" fill="#9a4508"/>
+<path d="M414 143h26M420 148h22" fill="none" stroke="#f4f3f0" stroke-width="1.6" stroke-linecap="round" opacity=".85"/>
+<path d="M300 87l-12-9m12 9-18-1m18 1-5-15m5 15 8-6" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/>
+</g>
+<g id="fx" class="car__fx">
+<g clip-path="url(#car-clip)"><path class="car__sheen" d="M-40 30h44l-36 140h-44z" fill="#fff" opacity="0"/></g>
+<g transform="translate(414 100)"><use class="car__spark" href="#car-star" fill="#fff" opacity="0"/></g>
+<g transform="translate(250 34) scale(.7)"><use class="car__spark" href="#car-star" fill="#ef7a1a" opacity="0"/></g>
+</g>
+<g id="wheel-rear" class="car__wheel" transform="translate(112 146)"><g class="car__spin"><use href="#car-wheel"/></g></g>
+<g id="wheel-front" class="car__wheel" transform="translate(368 146)"><g class="car__spin"><use href="#car-wheel"/></g></g>
+</svg>

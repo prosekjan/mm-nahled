@@ -8,9 +8,28 @@
   if (!nav || nav.type !== 'reload') return;
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   if (location.hash) history.replaceState(null, '', location.pathname + location.search);
-  var top = function () { window.scrollTo(0, 0); };
+  var top = function () { window.scrollTo({ top: 0, behavior: 'instant' }); };
   top();
   window.addEventListener('load', top);
+})();
+
+/* [data-count]: number counts up once on load (e.g. hero rating 0,0 → 4,9).
+   The final value is already in the HTML, so no-JS / reduced motion shows it as is. */
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('[data-count]').forEach(function (el) {
+    var to = parseFloat(el.dataset.count), dec = (el.dataset.count.split('.')[1] || '').length;
+    var fmt = function (v) { return v.toFixed(dec).replace('.', ','); };
+    var dur = 900, delay = 700, t0 = null;
+    el.textContent = fmt(0);
+    function step(t) {
+      if (t0 === null) t0 = t;
+      var k = Math.min(1, (t - t0) / dur);
+      el.textContent = fmt(to * (1 - Math.pow(1 - k, 3)));
+      if (k < 1) requestAnimationFrame(step);
+    }
+    setTimeout(function () { requestAnimationFrame(step); }, delay);
+  });
 })();
 
 /* In-page anchors scroll smoothly without writing #hash into the URL,
